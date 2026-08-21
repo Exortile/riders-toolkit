@@ -11,6 +11,7 @@ mod app;
 mod dioxus_app;
 pub mod riders;
 pub mod util;
+mod views;
 
 use dioxus::prelude::*;
 

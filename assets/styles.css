@@ -54,7 +54,6 @@ body {
   border-bottom: 1px solid var(--border-color);
   padding: 0 16px;
   position: relative;
-  z-index: 2;
 }
 
 .nav-item {
@@ -94,8 +93,6 @@ body {
   border-radius: 10px;
   padding: 16px;
   position: relative;
-  z-index: 2;
-  overflow: hidden;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -322,14 +319,16 @@ input:checked + .slider:before {
   margin-left: auto;
 }
 
-.menu-backdrop {
+/* When the menu is active, generate a full-screen click trap right behind it */
+.dropdown-menu::before {
+  content: "";
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100vw;
   height: 100vh;
-  z-index: 9;
+  z-index: -1; /* Sits directly BEHIND the dropdown options */
   background: transparent;
+  cursor: default;
 }
 
 .dropdown-menu {
