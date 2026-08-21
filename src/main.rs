@@ -8,20 +8,14 @@
 #![warn(missing_docs)]
 
 mod app;
+mod dioxus_app;
 pub mod riders;
 pub mod util;
 
-fn main() -> eframe::Result {
+use dioxus::prelude::*;
+
+fn main() {
     env_logger::init();
 
-    let native_options = eframe::NativeOptions {
-        viewport: egui::ViewportBuilder::default().with_inner_size([900.0, 600.0]),
-        ..Default::default()
-    };
-
-    eframe::run_native(
-        "Riders Toolkit",
-        native_options,
-        Box::new(|cc| Ok(Box::new(app::EguiApp::new(cc)))),
-    )
+    dioxus::launch(dioxus_app::App);
 }
