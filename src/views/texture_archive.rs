@@ -16,8 +16,10 @@ pub fn TextureArchiveView() -> Element {
     });
 
     rsx! {
-        div { class: "action-toolbar",
-            button { class: "btn btn-secondary",
+        div {
+            class: "action-toolbar",
+            button {
+                class: "btn btn-secondary",
                 onclick: move |_| {
                     if let Some(path) = rfd::FileDialog::new().pick_file() {
                         *picked_file_path.write() = path.display().to_string();
@@ -37,32 +39,38 @@ pub fn TextureArchiveView() -> Element {
                     }
                 },
                 span { class: "icon", "📁" }
-                "Open"
+                "Open file..."
             }
-            button { class: "btn btn-secondary",
+            button {
+                class: "btn btn-secondary",
                 onclick: move |_| *archive.write() = Some(TextureArchive::new_empty()),
                 span { class: "icon", "+" }
-                "Create New"
+                "Create new"
             }
-            button { class: "btn btn-secondary",
+            button {
+                class: "btn btn-secondary",
                 disabled: "{!is_archive_exportable()}",
                 span { class: "icon", "🔗" }
-                "Export"
+                "Export archive..."
             }
         }
 
         if archive.read().is_some() {
-            div { class: "card path-card",
+            div {
+                class: "card path-card",
                 span { class: "icon file-icon", "📄" }
-                div { class: "path-details",
+                div {
+                    class: "path-details",
                     span { class: "label", "Picked file:" }
                     code { class: "path-text", "{picked_file_path}" }
                 }
                 button { class: "icon-button copy-btn", title: "Copy path", "📋" }
             }
 
-            div { class: "toggle-group",
-                label { class: "switch",
+            div {
+                class: "toggle-group",
+                label {
+                    class: "switch",
                     input {
                         r#type: "checkbox",
                         checked: "{is_without_model}",
@@ -73,16 +81,20 @@ pub fn TextureArchiveView() -> Element {
                 span { class: "toggle-label", "Is without a model" }
             }
 
-            div { class: "card texture-section",
-                div { class: "section-header",
+            div {
+                class: "card texture-section",
+                div {
+                    class: "section-header",
                     h2 { "Texture list:" }
-                    div { class: "section-actions",
+                    div {
+                        class: "section-actions",
                         button { class: "btn btn-small btn-secondary", "Add" }
                         button { class: "btn btn-small btn-secondary", "Extract all" }
                     }
                 }
 
-                div { class: "texture-list",
+                div {
+                    class: "texture-list",
                     TextureRow { id: 0, name: "snc", thumbnail: None }
                     TextureRow { id: 1, name: "snc_b", thumbnail: None }
                 }
@@ -96,10 +108,12 @@ pub fn TextureRow(id: usize, name: String, thumbnail: Option<String>) -> Element
     let mut is_menu_open = use_signal(|| false);
 
     rsx! {
-        div { class: "texture-row",
+        div {
+            class: "texture-row",
             span { class: "row-index", "{id}." }
 
-            div { class: "texture-preview",
+            div {
+                class: "texture-preview",
                 if let Some(src) = thumbnail {
                     img { src: "{src}", alt: "Texture preview" }
                 } else {
@@ -107,12 +121,14 @@ pub fn TextureRow(id: usize, name: String, thumbnail: Option<String>) -> Element
                 }
             }
 
-            div { class: "input-wrapper",
+            div {
+                class: "input-wrapper",
                 input { class: "text-input", r#type: "text", value: "{name}" }
                 span { class: "select-arrows", "⇅" }
             }
 
-            div { class: "menu-container",
+            div {
+                class: "menu-container",
                 button {
                     class: "icon-button menu-btn",
                     onclick: move |_| is_menu_open.toggle(),
@@ -120,18 +136,22 @@ pub fn TextureRow(id: usize, name: String, thumbnail: Option<String>) -> Element
                 }
 
                 if is_menu_open() {
-                    div { class: "dropdown-menu",
+                    div {
+                        class: "dropdown-menu",
                         onclick: move |_| is_menu_open.set(false),
-                        button { class: "dropdown-item dropdown-item-destructive",
+                        button {
+                            class: "dropdown-item dropdown-item-destructive",
                             onclick: move |_| println!("Remove button"),
                             span { class: "icon", "🗑" }
                             "Remove"
                         }
-                        button { class: "dropdown-item",
+                        button {
+                            class: "dropdown-item",
                             span { class: "icon", "📄" }
                             "Duplicate"
                         }
-                        button { class: "dropdown-item",
+                        button {
+                            class: "dropdown-item",
                             span { class: "icon", "📁" }
                             "Move to..."
                         }

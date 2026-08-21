@@ -1,5 +1,6 @@
 //! A very simple utility module. Contains some of the widely used utility functionalities.
 
+use dioxus::prelude::*;
 use num::{FromPrimitive, Unsigned};
 
 /// Provides an easy way to align (round up) any unsigned integer to the given alignment.
@@ -41,6 +42,36 @@ where
                 (val.clone() + T::from_u8(31).unwrap()) & T::from_u8(31).map(|x| !x).unwrap()
             }
         }
+    }
+}
+
+/// A very simple unique key generator with simple integer increments.
+pub struct UniqueKeyGenerator {
+    /// The current stored key.
+    key: usize,
+}
+
+impl UniqueKeyGenerator {
+    /// Create a new instance of [`UniqueKeyGenerator`].
+    pub fn new() -> Self {
+        Self { key: 0 }
+    }
+
+    /// Generates the next unique key and returns it.
+    pub fn next(&mut self) -> usize {
+        let ret = self.key;
+        self.key += 1;
+        ret
+    }
+}
+
+pub trait KeyGenSignal {
+    fn next_key(&mut self) -> usize;
+}
+
+impl KeyGenSignal for Signal<UniqueKeyGenerator> {
+    fn next_key(&mut self) -> usize {
+        self.write().next()
     }
 }
 

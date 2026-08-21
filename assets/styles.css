@@ -368,3 +368,206 @@ input:checked + .slider:before {
   background-color: var(--urgent-color);
   color: var(--text-bright);
 }
+
+/* packman file styling */
+
+.packman-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 900px;
+}
+
+.folder-meta-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+}
+
+.folder-count-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.folder-count-badge .label {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.folder-count-badge .count-value {
+  color: var(--text-bright);
+  font-weight: 600;
+  font-size: 14px;
+  background: var(--card-bg);
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+}
+
+.tree-card {
+  padding: 8px;
+}
+
+.folder-node {
+  border-radius: 6px;
+  margin-bottom: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.folder-node.expanded {
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+.folder-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  border-radius: 6px;
+  user-select: none;
+  transition: background-color 0.15s ease;
+}
+
+.folder-header:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.chevron-icon {
+  width: 12px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.folder-title {
+  color: var(--text-bright);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.folder-body {
+  padding: 8px 12px 14px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-left: 1px solid var(--border-color);
+  margin-left: 17px;
+}
+
+.folder-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.input-group label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.hex-input {
+  font-family: monospace;
+  width: 120px;
+  letter-spacing: 0.5px;
+}
+
+.button-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.file-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.file-name {
+  font-size: 13px;
+  color: var(--text-bright);
+}
+
+.file-size-tag {
+  font-family: monospace;
+  font-size: 11px;
+  color: var(--accent-color);
+  background: rgba(67, 132, 230, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.file-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-primary {
+  background-color: var(--accent-color);
+  border-color: transparent;
+}
+
+.btn-primary:hover {
+  background-color: #3572d4;
+}
+
+.btn-danger {
+  background-color: rgba(220, 53, 69, 0.15);
+  color: #ff6b6b;
+  border: 1px solid rgba(220, 53, 69, 0.3);
+}
+
+.btn-danger:hover {
+  background-color: rgba(220, 53, 69, 0.3);
+}
+
+.btn-tiny {
+  padding: 3px 8px;
+  font-size: 11px;
+}
+
+.btn-danger-soft {
+  background: none;
+  border: 1px solid transparent;
+  color: #e06c75;
+}
+
+.btn-danger-soft:hover {
+  background-color: rgba(224, 108, 117, 0.15);
+  border-color: rgba(224, 108, 117, 0.3);
+}
+
+.empty-drop-zone {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 8px 0;
+}

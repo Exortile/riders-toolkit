@@ -8,7 +8,7 @@ pub fn HomeView() -> Element {
             class: "text-4xl text-center",
             "Riders Toolkit"
         }
-        a {
+        p {
             class: "text-center",
             {version}
         }
