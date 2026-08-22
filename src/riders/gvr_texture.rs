@@ -28,6 +28,15 @@ impl GVRTexture {
         Self { name, size, data }
     }
 
+    /// Constructs a new empty [`GVRTexture`], naming the texture by using `name`.
+    pub fn new_empty(name: String) -> Self {
+        Self {
+            name,
+            size: 0,
+            data: Cursor::new(Vec::new()),
+        }
+    }
+
     /// Constructs a new [`GVRTexture`] from the given `cursor` and a `name` to represent the name
     /// of the texture file.
     ///
