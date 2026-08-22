@@ -10,7 +10,7 @@ use std::{
 };
 
 /// Represents a GVR texture archive, used by Sonic Riders in any place textures are needed/used.
-#[derive(Default)]
+#[derive(Default, Clone)]
 pub struct TextureArchive {
     /// Stores the file path of the file being read during [`TextureArchive::read()`].
     #[allow(dead_code)]
