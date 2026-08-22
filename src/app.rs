@@ -1,3 +1,5 @@
+#![expect(dead_code)]
+
 use std::io::Cursor;
 
 use crate::riders::{
