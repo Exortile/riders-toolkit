@@ -65,7 +65,9 @@ impl UniqueKeyGenerator {
     }
 }
 
+/// Trait specifically made for [`UniqueKeyGenerator`] for ease of use with Dioxus signals.
 pub trait KeyGenSignal {
+    /// Wrapper method around [`UniqueKeyGenerator::next()`].
     fn next_key(&mut self) -> usize;
 }
 
